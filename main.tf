@@ -25,26 +25,16 @@ resource "aws_instance" "web" {
   ami           =  "ami-053ba1bd74519b67b"
   instance_type = "t3.micro"
   key_name = "demo_key_tfm"
+  user_data     = file("user_data.sh")
   
 
   tags = {
     Name = "Terraform Demo"
   }
+}  
   
-   #  Connection block tells Terraform how to SSH into the new server
-  connection {
-    type        = "ssh"
-    user        = "ubuntu" # Use "ec2-user" if using Amazon Linux
-    private_key = file("demo_key_tfm.pem")
-    host        = self.public_ip
-  }
-  
-   #  Remote-exec provisioner runs terminal commands on the EC2 instance
-  provisioner "remote-exec" {
-    inline = [
-      "sudo apt-get update -y",
-      "sudo apt-get install -y nginx",
-      "sudo systemctl start nginx"
-    ]
-  }
+  output "website_url" {
+  description = "Live dashboard URL for browser screenshot"
+  value       = "http://${aws_instance.web.public_ip}"
 }
+

@@ -36,7 +36,7 @@ terraform init      # Downloads the required provider plugins
 terraform fmt       # Formats your code cleanly
 terraform plan      # Previews what Terraform will create or change
 terraform apply     # Builds the infrastructure (type 'yes' to confirm)
-## insert AWS account
+## Insert AWS Acount
 By default, Terraform can detects AWS credentials set in our environment and uses them to sign requests to AWS, That way we dont need to manage credentials in your app. 
 
 % export AWS_ACCESS_KEY_ID="anaccesskey"
